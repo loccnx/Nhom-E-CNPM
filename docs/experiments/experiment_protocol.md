@@ -1,11 +1,11 @@
-protocol_id: EXP-01
-status: DRAFT # Đổi thành LOCKED sau khi Thanh Chi duyệt
-jira_issue: TH-9
-epic: TH-2
-owner: Vỹ Phạm Triệu
-approver: Thanh Chi
-scope: G0 specification only (no training or benchmarking in TH Sprint 1)
-seeds: [42, 1024, 2026]
+ protocol_id: EXP-01
+ status: DRAFT # Đổi thành LOCKED sau khi Thanh Chi duyệt
+ jira_issue: TH-9
+ epic: TH-2
+ owner: Vỹ Phạm Triệu
+ approver: Thanh Chi
+ scope: G0 specification only (no training or benchmarking in TH Sprint 1)
+ seeds: [42, 1024, 2026]
 
 Giao thức thử nghiệm EXP-01
 
