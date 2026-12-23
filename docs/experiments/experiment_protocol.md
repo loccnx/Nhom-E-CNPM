@@ -1,9 +1,12 @@
  protocol_id: EXP-01
- status: DRAFT # Đổi thành LOCKED sau khi Thanh Chi duyệt
+ status: LOCKED
  jira_issue: TH-9
  epic: TH-2
  owner: Vỹ Phạm Triệu
- approver: Thanh Chi
+ approved_by: Thanh Chi
+ approved_date: 2026-12-23
+ commit_sha: <COMMIT_SHA>
+ sha256: <SHA256_HEX>
  scope: G0 specification only (no training or benchmarking in TH Sprint 1)
  seeds: [42, 1024, 2026]
 
@@ -35,7 +38,7 @@ Giao thức thử nghiệm EXP-01
 - DSC-AI-01: ngưỡng citation/grounding (precision/recall, tỷ lệ hallucination) & chất lượng tóm tắt — chờ Thanh Chi duyệt trước train.
 - DSC-AI-02: ngưỡng F1/exact match (action span, assignee, deadline) & độ chính xác chuẩn hóa timezone — chờ Thanh Chi duyệt trước train.
 - Lock info (điền sau khi duyệt):
-  - approved_by:
-  - approved_date:
-  - commit_sha:
-  - sha256:
+- `approved_by`: Thanh Chi
+  - `approved_date`: 2026-12-23
+  - `commit_sha`: `<COMMIT_SHA>`
+  - `sha256`: `<SHA256_HEX>`
