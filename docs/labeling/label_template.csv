@@ -1,0 +1,4 @@
+thread_id,task,label,summary_claim,action,assignee,due,status,message_ids,annotator,note
+T001,DSC-AI-02,positive,,gửi báo cáo,U02,2026-12-25,agreed,m1;m2,A,ví dụ
+T002,DSC-AI-02,negative,,,,,,m1,A,chỉ hỏi
+T003,DSC-AI-01,positive,Nhóm chốt nộp báo cáo vào thứ Sáu,,,,,m1;m2,A,ví dụ
