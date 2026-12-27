@@ -12,7 +12,7 @@
 
 ## 2. Bốn nhãn
 | Nhãn | Khi nào dùng |
-|......|..............|
+|---|---|
 | positive | Đủ bằng chứng là đúng / có việc |
 | negative | Có bằng chứng là không (nói đùa, phủ định, chỉ hỏi) |
 | unknown | Người gán không đủ dữ liệu để kết luận |
@@ -34,7 +34,7 @@ Mỗi việc gồm:
 - `message_ids`
 
 | status | Ý nghĩa |
-|........|.........|
+|---|---|
 | proposed | Mới đề nghị, chưa ai nhận |
 | agreed | Đã nhận hoặc chốt |
 | cancelled | Đã hủy |
@@ -75,4 +75,5 @@ Ngày gửi: 2026-12-21 (thứ Hai), múi giờ +07:00.
 - Mốc đề xuất: Kappa từ 0,8.
 
 | Mã mẫu | Nhãn A | Nhãn B | Nhãn cuối | Lý do | Người quyết |
-|........|........|........|...........|.......|.............|
+|---|---|---|---|---|---|
+| | | | | | |
