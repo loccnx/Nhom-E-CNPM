@@ -1,12 +1,12 @@
  - protocol_id: EXP-01
- - status: locked
+ - status: DRAFT
  - jira_issue: TH-9
  - epic: TH-2
  - owner: Vỹ Phạm Triệu
- - approved_by: Thanh Chi
- - approved_date: 2026-12-23
+ - approved_by: (chờ duyệt)
+ - approved_date: (chờ duyệt)
  - commit_sha: 9ccdcf2d24b8d8d36bcc457637d9cd0dfe06d480
- - sha256: PENDING_SHA256
+ - sha256: xem experiment_protocol.sha256
  - scope: G0 specification only (no training or benchmarking in TH Sprint 1)
  - seeds: [42, 1024, 2026]
 
@@ -20,7 +20,7 @@ Giao thức thử nghiệm EXP-01
 #2. mô hình và phần cứng
 - DSC-AI-01 backbone (local): Qwen 2.5 3B/7B LoRA (dự kiến, chạy offline/local).
 - DSC-AI-02 backbone (local): DeBERTa / XLM-R hoặc structured decoder local (dự kiến).
-- Hardware & time budget (ước lượng G0, chưa chạy train): GPU/VRAM dự kiến (điền cấu hình máy/thuê), RAM/disk đủ chứa checkpoint, giới hạn giờ/chi phí thuê do Leader chốt.
+- Hardware & time budget (ước lượng G0, chưa chạy train): chưa chốt; sẽ bổ sung sau khi Leader chốt, trước khi train.
 
 #3. khóa giao thức
 - mục tiêu và đầu vào:
@@ -35,10 +35,10 @@ Giao thức thử nghiệm EXP-01
 - Hyperparameter search space (dải dự kiến): lr [1e-5, 5e-4], lora_r/alpha [8/16, 16/32, 32/64], batch_size [1, 2, 4, 8], grad_accum [1, 4, 8], epochs [1, 5], max_tokens [512, 2048].
 
 #4. ngưỡng chỉ số (DoD) & Nhật ký khóa file
-- DSC-AI-01: ngưỡng citation/grounding (precision/recall, tỷ lệ hallucination) & chất lượng tóm tắt — chờ Thanh Chi duyệt trước train.
-- DSC-AI-02: ngưỡng F1/exact match (action span, assignee, deadline) & độ chính xác chuẩn hóa timezone — chờ Thanh Chi duyệt trước train.
+- DSC-AI-01: >= 95% factual claims có nguồn hỗ trợ; >= 90% ca thiếu nguồn abstain đúng; >= 80% input answerable đủ ý; hơn baseline mạnh nhất >= 5 điểm %.
+- DSC-AI-02: action span F1 >= 0.80; owner EM >= 0.80; due-date EM >= 0.80; false task trên no-action <= 5%; hơn baseline mạnh nhất >= 5 điểm %.
 - Lock info (điền sau khi duyệt):
-- `approved_by`: Thanh Chi
-  - `approved_date`: 2026-12-23
+- `approved_by`: (chờ duyệt)
+  - `approved_date`: (chờ duyệt)
   - `commit_sha`: `9ccdcf2d24b8d8d36bcc457637d9cd0dfe06d480`
-  - `sha256`: `PENDING_SHA256`
+  - `sha256`: `xem experiment_protocol.sha256`
