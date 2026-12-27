@@ -1,14 +1,14 @@
- protocol_id: EXP-01
- status: LOCKED
- jira_issue: TH-9
- epic: TH-2
- owner: Vỹ Phạm Triệu
- approved_by: Thanh Chi
- approved_date: 2026-12-23
- commit_sha: 9ccdcf2d24b8d8d36bcc457637d9cd0dfe06d480
- sha256: PENDING_SHA256
- scope: G0 specification only (no training or benchmarking in TH Sprint 1)
- seeds: [42, 1024, 2026]
+ - protocol_id: EXP-01
+ - status: locked
+ - jira_issue: TH-9
+ - epic: TH-2
+ - owner: Vỹ Phạm Triệu
+ - approved_by: Thanh Chi
+ - approved_date: 2026-12-23
+ - commit_sha: 9ccdcf2d24b8d8d36bcc457637d9cd0dfe06d480
+ - sha256: PENDING_SHA256
+ - scope: G0 specification only (no training or benchmarking in TH Sprint 1)
+ - seeds: [42, 1024, 2026]
 
 Giao thức thử nghiệm EXP-01
 
