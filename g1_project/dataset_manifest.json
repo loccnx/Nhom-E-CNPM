@@ -1,0 +1,320 @@
+{
+  "manifest_version": "0.9.0-prelabel-draft",
+  "gate": "G1",
+  "jira": "TH-15",
+  "created_utc": "2026-12-29 12:58:02 UTC",
+  "datasets": [
+    {
+      "task_id": "DSC-AI-01",
+      "status": "missing",
+      "source_url": null,
+      "license": null,
+      "collected_at": null,
+      "schema": {},
+      "counts": {
+        "raw": 0,
+        "filtered": 0,
+        "rejected": 0
+      },
+      "files": [],
+      "note": "Chua co du lieu DSC-AI-01 trong repo; co --shared-with-dsc-ai-01 o TH-12 chi gan co."
+    },
+    {
+      "task_id": "DSC-AI-02",
+      "version": "0.9.0-prelabel-draft",
+      "source_dataset": "knkarthick/dialogsum",
+      "source_url": "https://huggingface.co/datasets/knkarthick/dialogsum",
+      "license": "CC BY-NC-SA 4.0",
+      "consent_pii": "DialogSum da an danh (u101/Person1...); regex email: 0 thread.",
+      "collected_at": "2026-12-29",
+      "shared_with_dsc_ai_01_threads": 670,
+      "schema": {
+        "csv_15_cols": {
+          "thread_id": "string (THR-XXXX, group key)",
+          "timezone": "string (IANA timezone)",
+          "allowed_members_json": "json array[{user_id, name}]",
+          "messages_preview": "string",
+          "label": "positive | negative | unknown | abstained",
+          "is_no_action": "true | false",
+          "action_id": "string (ACT-XXXX-N)",
+          "span_text": "string",
+          "evidence_message_ids": "string (ngan cach bang ';')",
+          "owner_id": "user_id | unknown",
+          "due_at_utc": "ISO-8601 UTC | empty",
+          "status": "proposed | agreed | cancelled | done",
+          "hard_cases": "relative_date_tz | owner_without_mention | deadline_changed | cancelled_action | question_not_commitment",
+          "annotator_id": "string",
+          "notes": "string"
+        },
+        "jsonl": {
+          "thread_id": "string",
+          "source_dataset": "string",
+          "source_url": "string",
+          "license": "string",
+          "source_original_id": "string",
+          "shared_with_dsc_ai_01": "boolean",
+          "timezone": "string",
+          "allowed_members": "array",
+          "allowed_projects": "array",
+          "is_no_action": "boolean",
+          "messages": "array",
+          "actions": "array",
+          "label": "string",
+          "thread_hard_cases": "array"
+        }
+      },
+      "counts": {
+        "raw_threads": 670,
+        "filtered_threads": 670,
+        "rejected_threads": 0,
+        "rejection_reasons": {},
+        "csv_rows": 1126,
+        "actions": 881,
+        "actions_missing_vs_1000": 119,
+        "no_action_threads": 245,
+        "pilot_ids": 0
+      },
+      "label_distribution": {
+        "label_by_thread": {
+          "positive": 425,
+          "negative": 245
+        },
+        "label_by_row": {
+          "positive": 881,
+          "negative": 245
+        },
+        "status": {
+          "agreed": 527,
+          "proposed": 164,
+          "done": 138,
+          "cancelled": 52
+        },
+        "owner": {
+          "known": 742,
+          "unknown": 139
+        },
+        "due_at_utc": {
+          "present": 215,
+          "empty": 666
+        },
+        "hard_cases": {
+          "relative_date_tz": 212,
+          "owner_without_mention": 192,
+          "cancelled_action": 52,
+          "question_not_commitment": 46,
+          "deadline_changed": 20
+        },
+        "combo_ge_2": {
+          "rows": 79,
+          "threads": 64
+        },
+        "timezone": {
+          "Asia/Ho_Chi_Minh": 168,
+          "UTC": 168,
+          "Asia/Tokyo": 167,
+          "Europe/London": 167
+        },
+        "annotators": {
+          "prelabel_review_needed": 1126
+        }
+      },
+      "split": {
+        "method": "group split 70/15/15 truoc augmentation",
+        "seed": 42,
+        "ratios": {
+          "train": 0.7,
+          "val": 0.15,
+          "test": 0.15
+        },
+        "near_dup_threshold": 0.8,
+        "min_words": 8,
+        "leakage_passed": true,
+        "ready_for_g1": false,
+        "audit_hash_match": true,
+        "audit_recorded_hash": "446181228ad9215792bb1e20716a6e1cc267c04d989eb845ee7cdf195b3571e2"
+      },
+      "files": {
+        "unlabeled_jsonl": {
+          "path": "g1_project/data/dsc_ai_02/dsc_ai_02_unlabeled.jsonl",
+          "exists": true,
+          "sha256": "04632969637c1577cef94fe1c7a170d7c89d921a092c7688b1b99d6a9a312100",
+          "size_bytes": 1504309
+        },
+        "labeling_csv": {
+          "path": "g1_project/data/dsc_ai_02/labeling_sheet_template.csv",
+          "exists": true,
+          "sha256": "4b21e516a7e9314f04b78ee63385f04e086615074b9e06a2f831b645003c87d6",
+          "size_bytes": 1512292
+        },
+        "annotated_jsonl": {
+          "path": "g1_project/data/dsc_ai_02/dsc_ai_02_annotated.jsonl",
+          "exists": true,
+          "sha256": "8b2b76d0c677dcda8e63492c1eda77fa81a6ab7943b84a4752307b3a71f044ad",
+          "size_bytes": 1746776
+        },
+        "splits": {
+          "train": {
+            "path": "g1_project/data/dsc_ai_02/processed/dsc_ai_02_train.jsonl",
+            "exists": true,
+            "sha256": "c4628ce2bd56894e6c5bc152da4f7faeb174d2d5129880502916f14be4a95619",
+            "size_bytes": 1219563,
+            "threads": 469,
+            "actions": 603,
+            "categories": {
+              "co_action": 250,
+              "doi_huy": 48,
+              "no_action": 171,
+              "khong_ro": 0
+            },
+            "status": {
+              "agreed": 349,
+              "proposed": 123,
+              "done": 92,
+              "cancelled": 39
+            }
+          },
+          "val": {
+            "path": "g1_project/data/dsc_ai_02/processed/dsc_ai_02_val.jsonl",
+            "exists": true,
+            "sha256": "84fd1c77e87a35f7dff949828cba3e27cd1528c2e5b6b4f2328d8183c0fcf3b0",
+            "size_bytes": 271304,
+            "threads": 100,
+            "actions": 136,
+            "categories": {
+              "co_action": 53,
+              "doi_huy": 10,
+              "no_action": 37,
+              "khong_ro": 0
+            },
+            "status": {
+              "agreed": 92,
+              "proposed": 21,
+              "done": 16,
+              "cancelled": 7
+            }
+          },
+          "test": {
+            "path": "g1_project/data/dsc_ai_02/processed/dsc_ai_02_test.jsonl",
+            "exists": true,
+            "sha256": "523833a0721692e96ab6ed250a3fcc50e335b15c6aaee11e77301c5e350afc92",
+            "size_bytes": 255239,
+            "threads": 101,
+            "actions": 142,
+            "categories": {
+              "co_action": 55,
+              "doi_huy": 9,
+              "no_action": 37,
+              "khong_ro": 0
+            },
+            "status": {
+              "agreed": 86,
+              "done": 30,
+              "proposed": 20,
+              "cancelled": 6
+            }
+          }
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "labeling_guide_g1": {
+      "path": "g1_project/labeling_guide.md",
+      "exists": true,
+      "sha256": "e6f62aeab2fbdd1638ebd3fe578a0deeffa4ce69029f4bd500b25157d1f54541",
+      "size_bytes": 4466
+    },
+    "labeling_guide_docs": {
+      "path": "docs/labeling/labeling_guide.md",
+      "exists": true,
+      "sha256": "8ce39e1833a8d3c046e4059c15d62f9dcea7b100796310162f8aa70530b78c07",
+      "size_bytes": 3588
+    },
+    "report_th12": {
+      "path": "docs/REPORT_TH12_DSC_AI_02_DATA.md",
+      "exists": true,
+      "sha256": "a70b7ccf8b0a24ca73d758a37a4980ce4580c8ec5032d6452019a8b38289df49",
+      "size_bytes": 19122
+    },
+    "agreement_report": {
+      "path": "docs/agreement_report.md",
+      "exists": false,
+      "sha256": null,
+      "size_bytes": 0
+    },
+    "pilot_ids": {
+      "path": "g1_project/pilot_ids.txt",
+      "exists": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "processed_manifest": {
+      "path": "g1_project/data/dsc_ai_02/processed/dataset_manifest.json",
+      "exists": true,
+      "sha256": "446181228ad9215792bb1e20716a6e1cc267c04d989eb845ee7cdf195b3571e2",
+      "size_bytes": 19666
+    },
+    "split_ids": {
+      "path": "g1_project/data/dsc_ai_02/processed/split_ids.json",
+      "exists": true,
+      "sha256": "806bedb5e465678aca2a949600bc8eaa4a822be887903fe7be6c1e3bbb5d8cc1",
+      "size_bytes": 10771
+    },
+    "leakage_audit": {
+      "path": "g1_project/data/dsc_ai_02/processed/leakage_audit.md",
+      "exists": true,
+      "sha256": "fe0bff58bec8e35934d0b673d5ee6c83003f25da1b8acda0f2320d1cddcf6ec3",
+      "size_bytes": 1747
+    },
+    "script_convert": {
+      "path": "g1_project/convert_dialogsum_to_dsc_ai_02.py",
+      "exists": true,
+      "sha256": "3cd5d51cd976e4df8d0dfbb39b874c49bcbf9f334ef2148cd5b84cd1a96b2334",
+      "size_bytes": 14934
+    },
+    "script_validate": {
+      "path": "g1_project/validate_dsc_ai_02.py",
+      "exists": true,
+      "sha256": "8ee8477e9b8e60fbf2041d013043a7a207936309f4c97b0e9a1b538443d8c65c",
+      "size_bytes": 14034
+    },
+    "script_split": {
+      "path": "g1_project/split_audit_g1_04.py",
+      "exists": true,
+      "sha256": "c4b4db527f35ddcb9fd8ce571a7516301d249151185defde30e0a695ade402c9",
+      "size_bytes": 14227
+    },
+    "script_manifest": {
+      "path": "g1_project/manifest_g1_05.py",
+      "exists": true,
+      "sha256": "22b5b4d81613ad167875ec7c8b7af502a81d406ee08107d782f8f8bc57d84d76",
+      "size_bytes": 17485
+    }
+  },
+  "checks": {
+    "dsc02_threads_ge_500": true,
+    "dsc02_actions_ge_1000": false,
+    "dsc02_test_ge_100": true,
+    "dsc02_test_has_no_action": true,
+    "dsc02_test_has_doi_huy": true,
+    "dsc02_leakage_ok": true,
+    "dsc02_audit_hash_match": true,
+    "dsc02_no_email_pii": true,
+    "dsc02_human_reviewed": false,
+    "agreement_report_exists": false,
+    "pilot_ids_nonempty": false,
+    "dsc01_exists": false
+  },
+  "pending_items": [
+    "DSC-AI-02 co 881 actions, thieu 119 so voi moc 1.000.",
+    "Con 1126 dong prelabel_review_needed va 0 dong trong annotator_id (TH-13).",
+    "Chua co docs/agreement_report.md (gan kep >= 20% boi 2 nguoi).",
+    "pilot_ids.txt dang rong.",
+    "Chua co du lieu DSC-AI-01 (TH-11)."
+  ],
+  "leader_signoff": {
+    "status": "draft",
+    "approved_by": "",
+    "approved_at": null
+  }
+}
