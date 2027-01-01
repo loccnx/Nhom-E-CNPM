@@ -2,7 +2,7 @@
   "manifest_version": "0.9.0-prelabel-draft",
   "gate": "G1",
   "jira": "TH-15",
-  "created_utc": "2026-12-29 12:58:02 UTC",
+  "created_utc": "2027-01-01 22:50:32 UTC",
   "datasets": [
     {
       "task_id": "DSC-AI-01",
@@ -58,9 +58,7 @@
           "allowed_projects": "array",
           "is_no_action": "boolean",
           "messages": "array",
-          "actions": "array",
-          "label": "string",
-          "thread_hard_cases": "array"
+          "actions": "array"
         }
       },
       "counts": {
@@ -130,7 +128,7 @@
         "min_words": 8,
         "leakage_passed": true,
         "ready_for_g1": false,
-        "audit_hash_match": true,
+        "audit_hash_match": false,
         "audit_recorded_hash": "446181228ad9215792bb1e20716a6e1cc267c04d989eb845ee7cdf195b3571e2"
       },
       "files": {
@@ -148,70 +146,28 @@
         },
         "annotated_jsonl": {
           "path": "g1_project/data/dsc_ai_02/dsc_ai_02_annotated.jsonl",
-          "exists": true,
-          "sha256": "8b2b76d0c677dcda8e63492c1eda77fa81a6ab7943b84a4752307b3a71f044ad",
-          "size_bytes": 1746776
+          "exists": false,
+          "sha256": null,
+          "size_bytes": 0
         },
         "splits": {
           "train": {
             "path": "g1_project/data/dsc_ai_02/processed/dsc_ai_02_train.jsonl",
-            "exists": true,
-            "sha256": "c4628ce2bd56894e6c5bc152da4f7faeb174d2d5129880502916f14be4a95619",
-            "size_bytes": 1219563,
-            "threads": 469,
-            "actions": 603,
-            "categories": {
-              "co_action": 250,
-              "doi_huy": 48,
-              "no_action": 171,
-              "khong_ro": 0
-            },
-            "status": {
-              "agreed": 349,
-              "proposed": 123,
-              "done": 92,
-              "cancelled": 39
-            }
+            "exists": false,
+            "sha256": null,
+            "size_bytes": 0
           },
           "val": {
             "path": "g1_project/data/dsc_ai_02/processed/dsc_ai_02_val.jsonl",
-            "exists": true,
-            "sha256": "84fd1c77e87a35f7dff949828cba3e27cd1528c2e5b6b4f2328d8183c0fcf3b0",
-            "size_bytes": 271304,
-            "threads": 100,
-            "actions": 136,
-            "categories": {
-              "co_action": 53,
-              "doi_huy": 10,
-              "no_action": 37,
-              "khong_ro": 0
-            },
-            "status": {
-              "agreed": 92,
-              "proposed": 21,
-              "done": 16,
-              "cancelled": 7
-            }
+            "exists": false,
+            "sha256": null,
+            "size_bytes": 0
           },
           "test": {
             "path": "g1_project/data/dsc_ai_02/processed/dsc_ai_02_test.jsonl",
-            "exists": true,
-            "sha256": "523833a0721692e96ab6ed250a3fcc50e335b15c6aaee11e77301c5e350afc92",
-            "size_bytes": 255239,
-            "threads": 101,
-            "actions": 142,
-            "categories": {
-              "co_action": 55,
-              "doi_huy": 9,
-              "no_action": 37,
-              "khong_ro": 0
-            },
-            "status": {
-              "agreed": 86,
-              "done": 30,
-              "proposed": 20,
-              "cancelled": 6
-            }
+            "exists": false,
+            "sha256": null,
+            "size_bytes": 0
           }
         }
       }
@@ -251,20 +207,20 @@
     "processed_manifest": {
       "path": "g1_project/data/dsc_ai_02/processed/dataset_manifest.json",
       "exists": true,
-      "sha256": "446181228ad9215792bb1e20716a6e1cc267c04d989eb845ee7cdf195b3571e2",
-      "size_bytes": 19666
+      "sha256": "d64925a569f114b61fdd36c8a8bd1fef40149a771eed772f82795d2eb72f9d32",
+      "size_bytes": 20386
     },
     "split_ids": {
       "path": "g1_project/data/dsc_ai_02/processed/split_ids.json",
       "exists": true,
-      "sha256": "806bedb5e465678aca2a949600bc8eaa4a822be887903fe7be6c1e3bbb5d8cc1",
-      "size_bytes": 10771
+      "sha256": "8351a31d4b11dc5656e6f9eaeb634cf6ebfd676886df5e972803ff8f5cced6f4",
+      "size_bytes": 11449
     },
     "leakage_audit": {
       "path": "g1_project/data/dsc_ai_02/processed/leakage_audit.md",
       "exists": true,
-      "sha256": "fe0bff58bec8e35934d0b673d5ee6c83003f25da1b8acda0f2320d1cddcf6ec3",
-      "size_bytes": 1747
+      "sha256": "324ef2901fb6c6d27e0065c6accd094b6416290c3034b9aa368b6b7eff3ae6e0",
+      "size_bytes": 1792
     },
     "script_convert": {
       "path": "g1_project/convert_dialogsum_to_dsc_ai_02.py",
@@ -287,18 +243,18 @@
     "script_manifest": {
       "path": "g1_project/manifest_g1_05.py",
       "exists": true,
-      "sha256": "22b5b4d81613ad167875ec7c8b7af502a81d406ee08107d782f8f8bc57d84d76",
-      "size_bytes": 17485
+      "sha256": "3f33f9ed65d3803b05a380d466b67f9f8c3ee89f28b49653ae2e568fd7ff0905",
+      "size_bytes": 17867
     }
   },
   "checks": {
     "dsc02_threads_ge_500": true,
     "dsc02_actions_ge_1000": false,
-    "dsc02_test_ge_100": true,
-    "dsc02_test_has_no_action": true,
-    "dsc02_test_has_doi_huy": true,
+    "dsc02_test_ge_100": false,
+    "dsc02_test_has_no_action": false,
+    "dsc02_test_has_doi_huy": false,
     "dsc02_leakage_ok": true,
-    "dsc02_audit_hash_match": true,
+    "dsc02_audit_hash_match": false,
     "dsc02_no_email_pii": true,
     "dsc02_human_reviewed": false,
     "agreement_report_exists": false,
@@ -310,7 +266,8 @@
     "Con 1126 dong prelabel_review_needed va 0 dong trong annotator_id (TH-13).",
     "Chua co docs/agreement_report.md (gan kep >= 20% boi 2 nguoi).",
     "pilot_ids.txt dang rong.",
-    "Chua co du lieu DSC-AI-01 (TH-11)."
+    "Chua co du lieu DSC-AI-01 (TH-11).",
+    "SHA-256 cua processed/dataset_manifest.json lech voi leakage_audit.md."
   ],
   "leader_signoff": {
     "status": "draft",
