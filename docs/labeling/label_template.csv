@@ -1,5 +1,5 @@
-
+```csv
 thread_id,timezone,allowed_members_json,messages_preview,label,is_no_action,action_id,span_text,evidence_message_ids,owner_id,due_at_utc,status,hard_cases,annotator_id,notes
-T001,Ho_Chi_Minh,"[""U01"",""U02""]","An: Bình gửi báo cáo trước ngày 25/12. | Bình: Ok.",positive,false,A001,Gửi báo cáo,"m1;m2",U02,2026-12-25,agreed,relative_date,EXAMPLE,"Bình đồng ý gửi báo cáo."
-T002,Ho_Chi_Minh,"[""U01""]","An: Có ai rảnh làm slide không?",negative,true,,,,,,,question_not_commitment,EXAMPLE,"Chỉ hỏi, chưa có ai nhận việc."
-T003,Ho_Chi_Minh,"[""U01"",""U02""]","An: Bình làm báo cáo nhé. | Bình: Để tôi xem đã.",unknown,false,A003,Làm báo cáo,"m1;m2",unknown,,proposed,ambiguous_owner,EXAMPLE,"Chưa xác nhận chắc chắn người thực hiện."
+T001,Asia/Ho_Chi_Minh,"[{""user_id"":101,""name"":""An""},{""user_id"":102,""name"":""Bình""}]","[1001] u101 (2026-12-21T09:00:00+07:00): Bình, bạn gửi báo cáo trước 17:00 ngày 25/12 nhé. | [1002] u102 (2026-12-21T09:05:00+07:00): Ok, mình sẽ gửi.",positive,false,A001,Gửi báo cáo,1001;1002,102,2026-12-25T10:00:00Z,agreed,,EXAMPLE,"Bình xác nhận nhận việc."
+T002,Asia/Ho_Chi_Minh,"[{""user_id"":101,""name"":""An""}]","[2001] u101 (2026-12-21T09:00:00+07:00): Có ai rảnh làm slide không?",negative,true,,,,,,,question_not_commitment,EXAMPLE,"Chỉ hỏi, chưa có ai nhận việc."
+```
