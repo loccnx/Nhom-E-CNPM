@@ -11,12 +11,19 @@
 - Không dùng model hay API LLM để tạo nhãn test.
 
 ## 2. Bốn nhãn
-| Nhãn | Khi nào dùng |
-|---|---|
-| positive | Đủ bằng chứng là đúng / có việc |
-| negative | Có bằng chứng là không (nói đùa, phủ định, chỉ hỏi) |
-| unknown | Người gán không đủ dữ liệu để kết luận |
-| abstained | Nguồn thiếu hoặc mâu thuẫn, hệ thống nên từ chối trả lời |
+
+| Nhãn | Định nghĩa | Ví dụ |
+|---|---|---|
+| positive | Có bằng chứng rõ ràng xác nhận thông tin hoặc công việc cần trích xuất. | Bình xác nhận sẽ gửi báo cáo. |
+| negative | Có đủ thông tin để kết luận không tồn tại thông tin hoặc công việc phù hợp tiêu chí. | An chỉ hỏi "Ai rảnh làm slide?" và không có ai nhận. |
+| unknown | Không đủ dữ liệu để kết luận đúng hay sai. | Không biết người được giao nhiệm vụ là ai. |
+| abstained | Người gán nhãn chủ động không đưa ra kết luận do dữ liệu lỗi, mâu thuẫn nghiêm trọng hoặc không thể đánh giá theo quy tắc hiện tại. | Các tin nhắn mâu thuẫn và không xác định được quyết định cuối cùng. |
+
+Lưu ý:
+- Không dùng negative chỉ vì không tìm thấy bằng chứng.
+- Không dùng unknown thay cho abstained.
+- Mọi nhãn phải có căn cứ từ dữ liệu gốc.
+- Không sử dụng kết quả AI/LLM làm ground truth cho tập test.
 
 ## 3. DSC-AI-01: tóm tắt có trích dẫn
 - Mỗi ý là một khẳng định, kèm `message_ids` và đoạn trích dẫn (citation span).
@@ -73,6 +80,14 @@ Ngày gửi: 2026-12-21 (thứ Hai), múi giờ +07:00.
 - Span F1: action, citation span. `message_ids`: F1 trên tập ID.
 - Tỷ lệ khớp chính xác: assignee, due.
 - Mốc đề xuất: Kappa từ 0,8.
+### Quy trình xử lý bất đồng
+1. Hai người hoàn thành gán nhãn độc lập.
+2. Đối chiếu kết quả theo từng thread và từng trường dữ liệu.
+3. Ghi nhận các trường hợp khác nhau vào disagreements.csv.
+4. Hai người trao đổi và đối chiếu lại bằng chứng từ message_ids.
+5. Nếu vẫn không thống nhất, người thứ ba có trách nhiệm phân xử.
+6. Ghi lại nhãn cuối cùng, lý do và người quyết định.
+7. Không tự ý sửa kết quả gán nhãn ban đầu của hai người.
 
 | Mã mẫu | Nhãn A | Nhãn B | Nhãn cuối | Lý do | Người quyết |
 |---|---|---|---|---|---|
