@@ -1,0 +1,5 @@
+
+thread_id,timezone,allowed_members_json,messages_preview,label,is_no_action,action_id,span_text,evidence_message_ids,owner_id,due_at_utc,status,hard_cases,annotator_id,notes
+T001,Ho_Chi_Minh,"[101,102]","An yêu cầu Bình gửi báo cáo trước 17:00 ngày 25/12. Bình đồng ý.",positive,false,A001,"Gửi báo cáo","[1001,1002]",102,2026-12-25T10:00:00Z,agreed,,annotator_01,"Bình xác nhận nhận việc"
+T002,Ho_Chi_Minh,"[101]","An hỏi có ai rảnh làm slide không.",negative,true,,,"[]",,,,,annotator_01,"Chỉ hỏi, chưa có người nhận việc"
+
