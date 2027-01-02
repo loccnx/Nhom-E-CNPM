@@ -1,5 +1,5 @@
 
 thread_id,timezone,allowed_members_json,messages_preview,label,is_no_action,action_id,span_text,evidence_message_ids,owner_id,due_at_utc,status,hard_cases,annotator_id,notes
-T001,Asia/Ho_Chi_Minh,"[""U01"",""U02""]","An: Bình gửi báo cáo trước ngày 25/12. | Bình: Ok.",positive,false,A001,Gửi báo cáo,"m1;m2",U02,2026-12-25,agreed,relative_date,EXAMPLE,"Bình đồng ý gửi báo cáo."
-T002,Asia/Ho_Chi_Minh,"[""U01""]","An: Có ai rảnh làm slide không?",negative,true,,,,,,,question_not_commitment,EXAMPLE,"Chỉ hỏi, chưa có ai nhận việc."
-T003,Asia/Ho_Chi_Minh,"[""U01"",""U02""]","An: Bình làm báo cáo nhé. | Bình: Để tôi xem đã.",unknown,false,A003,Làm báo cáo,"m1;m2",unknown,,proposed,ambiguous_owner,EXAMPLE,"Chưa xác nhận chắc chắn người thực hiện."
+T001,Ho_Chi_Minh,"[""U01"",""U02""]","An: Bình gửi báo cáo trước ngày 25/12. | Bình: Ok.",positive,false,A001,Gửi báo cáo,"m1;m2",U02,2026-12-25,agreed,relative_date,EXAMPLE,"Bình đồng ý gửi báo cáo."
+T002,Ho_Chi_Minh,"[""U01""]","An: Có ai rảnh làm slide không?",negative,true,,,,,,,question_not_commitment,EXAMPLE,"Chỉ hỏi, chưa có ai nhận việc."
+T003,Ho_Chi_Minh,"[""U01"",""U02""]","An: Bình làm báo cáo nhé. | Bình: Để tôi xem đã.",unknown,false,A003,Làm báo cáo,"m1;m2",unknown,,proposed,ambiguous_owner,EXAMPLE,"Chưa xác nhận chắc chắn người thực hiện."
