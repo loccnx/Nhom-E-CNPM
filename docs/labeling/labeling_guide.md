@@ -30,7 +30,6 @@ Lưu ý:
 - Không thêm thông tin ngoài thread.
 - Trộn nhiều chủ đề: tách mỗi chủ đề thành ý riêng.
 - Quyết định bị sửa: lấy quyết định mới nhất, trích cả tin sửa.
-- Thành viên mất quyền: **nhóm cần chốt** có được dùng tin của họ không.
 
 ## 4. DSC-AI-02: trích việc
 Mỗi việc gồm:
