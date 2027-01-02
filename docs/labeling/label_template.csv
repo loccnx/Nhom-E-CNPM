@@ -1,4 +1,4 @@
-thread_id,task,label,summary_claim,action,assignee,due,status,message_ids,annotator,note
-T001,DSC-AI-02,positive,,gửi báo cáo,U02,2026-12-25,agreed,m1;m2,A,ví dụ
-T002,DSC-AI-02,negative,,,,,,m1,A,chỉ hỏi
-T003,DSC-AI-01,positive,Nhóm chốt nộp báo cáo vào thứ Sáu,,,,,m1;m2,A,ví dụ
+thread_id,timezone,allowed_members_json,messages_preview,label,is_no_action,action_id,span_text,evidence_message_ids,owner_id,due_at_utc,status,hard_cases,annotator_id,notes
+T001,+07:00,"[""U01"",""U02""]","An: Bình gửi báo cáo trước thứ Sáu. | Bình: Ok.",positive,false,A001,Gửi báo cáo,"m1;m2",U02,2026-12-25T00:00:00Z,agreed,relative_date,EXAMPLE,Minh họa: hạn thứ Sáu 25/12/2026
+T002,+07:00,"[""U01""]","An: Có ai rảnh làm slide không?",negative,true,,,,,,,EXAMPLE,Minh họa: chỉ hỏi chưa có người nhận việc
+T003,+07:00,"[""U01"",""U02""]","An: Bình gửi báo cáo. | Bình: Tôi không chắc có làm kịp không.",unknown,false,A003,Gửi báo cáo,"m1;m2",unknown,,proposed,ambiguous_owner,EXAMPLE,Minh họa: chưa xác định được người nhận việc
