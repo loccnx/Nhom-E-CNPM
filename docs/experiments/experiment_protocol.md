@@ -20,7 +20,14 @@ Giao thức thử nghiệm EXP-01
 #2. mô hình và phần cứng
 - DSC-AI-01 backbone (local): Qwen 2.5 3B/7B LoRA (dự kiến, chạy offline/local).
 - DSC-AI-02 backbone (local): DeBERTa / XLM-R hoặc structured decoder local (dự kiến).
-- Hardware & time budget (ước lượng G0, chưa chạy train): chưa chốt; sẽ bổ sung sau khi Leader chốt, trước khi train.
+- Hardware & time budget (G0 planning, chưa chạy train):
+  + GPU: Chưa chốt, chờ Leader xác nhận tài nguyên được cấp.
+  + VRAM: Chưa chốt, cần xác nhận theo backbone được lựa chọn (Qwen 2.5 3B/7B LoRA).
+  + RAM: Chưa chốt, chờ xác nhận cấu hình máy chạy thí nghiệm.
+  + Storage: Cần đủ dung lượng lưu dataset đã xử lý, model checkpoint và experiment logs.
+  + Estimated runtime: Chưa chốt, sẽ ước lượng sau khi xác nhận phần cứng và cấu hình thí nghiệm.
+  + Fallback: Ưu tiên backbone nhỏ hơn hoặc giảm batch size, max_tokens và sử dụng gradient accumulation nếu tài nguyên hạn chế.
+  + Budget approval: Chờ Leader xác nhận trước khi bắt đầu training.
 
 #3. khóa giao thức
 - mục tiêu và đầu vào:
