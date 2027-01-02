@@ -66,6 +66,7 @@ Giao thức thử nghiệm EXP-01
 - Timezone Accuracy: tỷ lệ deadline được chuẩn hóa đúng timezone theo ground truth.
 - Các metric được đánh giá trên tập test độc lập, không sử dụng tập test trong quá trình tuning hoặc training.
 - Các ngưỡng metric là mục tiêu đề xuất, chờ Leader xác nhận.
+## lock_info
 lock_info:
   status: DRAFT
   approved_by: (chờ duyệt)
