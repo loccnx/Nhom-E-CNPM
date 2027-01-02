@@ -16,18 +16,22 @@ Giao thức thử nghiệm EXP-01
 - DSC-AI-01 (Grounded generation / Thread summary có trích dẫn): nguồn VN/EN hợp pháp (ghi rõ license, không vi phạm PII/bản quyền), mục tiêu >= 500 cặp thread-summary có trích dẫn.
 - DSC-AI-02 (Action extraction): nguồn VN/EN hợp pháp (ghi rõ license, không vi phạm PII/bản quyền), mục tiêu >= 500 threads, >= 1.000 action instances.
 - Cutoff & anti-leakage: lọc theo mốc thời gian/message cutoff, ẩn danh PII trước khi chia split (đồng bộ G1).
+  
+2. Mô hình và phần cứng
 
-#2. mô hình và phần cứng
-- DSC-AI-01 backbone (local): Qwen 2.5 3B/7B LoRA (dự kiến, chạy offline/local).
-- DSC-AI-02 backbone (local): DeBERTa / XLM-R hoặc structured decoder local (dự kiến).
-- Hardware & time budget (G0 planning, chưa chạy train):
-  + GPU: Chưa chốt, chờ Leader xác nhận tài nguyên được cấp.
-  + VRAM: Chưa chốt, cần xác nhận theo backbone được lựa chọn (Qwen 2.5 3B/7B LoRA).
-  + RAM: Chưa chốt, chờ xác nhận cấu hình máy chạy thí nghiệm.
-  + Storage: Cần đủ dung lượng lưu dataset đã xử lý, model checkpoint và experiment logs.
-  + Estimated runtime: Chưa chốt, sẽ ước lượng sau khi xác nhận phần cứng và cấu hình thí nghiệm.
-  + Fallback: Ưu tiên backbone nhỏ hơn hoặc giảm batch size, max_tokens và sử dụng gradient accumulation nếu tài nguyên hạn chế.
-  + Budget approval: Chờ Leader xác nhận trước khi bắt đầu training.
+- DSC-AI-01 backbone (local):** `Qwen 2.5 3B` với QLoRA 4-bit (NF4) làm backbone chính (phù hợp ngưỡng 8 GB VRAM, chạy hoàn toàn offline/local; `Qwen 2.5 7B` chỉ dùng nếu được cấp GPU >= 16 GB).
+- DSC-AI-02 backbone (local): `DeBERTa-v3-base` / `XLM-RoBERTa-base` (ưu tiên cho bài toán trích xuất cấu trúc, chạy ổn định trên 8 GB VRAM).
+- Hardware & time budget (G0 planning — đã chốt ngưỡng tối thiểu, chưa chạy train):
+  - GPU: GPU local hỗ trợ CUDA (ưu tiên dòng RTX có tối thiểu `8 GB VRAM`).
+  - VRAM (tối thiểu): `>= 8 GB` (chạy `Qwen 2.5 3B` QLoRA 4-bit + `gradient_checkpointing` cho `DSC-AI-01`, và `DeBERTa` / `XLM-R` FP16 cho `DSC-AI-02`).
+  - RAM: Tối thiểu `16 GB` (khuyến nghị `>= 32 GB`).
+  - Storage: Tối thiểu `30–50 GB` trống để lưu dataset đã xử lý, model cache offline, checkpoint/adapter và experiment logs (không commit trọng số/checkpoint vào Git).
+  - Estimated runtime & Time budget ceiling (ước tính trên GPU 8 GB, ~500–870 threads, 3 seeds):
+    - `DSC-AI-01`: ước tính `0.5–1.5 giờ / seed` — trần tối đa `<= 2 giờ / seed` (`<= 6 giờ` cho 3 seeds).
+    - `DSC-AI-02`: ước tính `10–25 phút / seed` — trần tối đa `<= 1 giờ / seed` (`<= 3 giờ` cho 3 seeds).
+    - Tổng ngân sách thời gian toàn đợt (train + eval + 1 vòng tinh chỉnh): `<= 12 giờ GPU`.
+  - Fallback: Nếu chạm trần VRAM 8 GB hoặc quá trần thời gian, hạ `DSC-AI-01` xuống `Qwen 2.5 1.5B` (QLoRA 4-bit), giảm `batch_size=1`, `max_seq_len <= 1024`, bật `gradient_checkpointing` và tăng `gradient_accumulation_steps`.
+  - Budget approval: `Approved` — Người duyệt: Đào Chí Thành (Leader) | Ngày duyệt: `2027-01-02` | Phạm vi duyệt: ngưỡng tối thiểu `8 GB VRAM` và trần thời gian `<= 12 giờ GPU` cho Gate G2.
 
 #3. khóa giao thức
 - mục tiêu và đầu vào:
